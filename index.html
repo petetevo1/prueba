@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CasaSwap - Intercambio de Casas</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">🏡</span>
+      <h1>CasaSwap</h1>
+    </div>
+    <nav id="mainNav" class="nav"></nav>
+    <div class="user-box" id="userBox"></div>
+  </header>
+
+  <main id="app"></main>
+
+  <!-- Vista: Login / Registro -->
+  <template id="tpl-auth">
+    <section class="auth">
+      <div class="card auth-card">
+        <h2>Bienvenido a CasaSwap</h2>
+        <p class="muted">Regístrate o inicia sesión para intercambiar tu casa con gente de todo el mundo.</p>
+        <form id="authForm" class="form">
+          <label>
+            Nombre
+            <input name="name" type="text" required placeholder="Tu nombre" />
+          </label>
+          <label>
+            Email
+            <input name="email" type="email" required placeholder="tu@email.com" />
+          </label>
+          <label>
+            Ciudad
+            <input name="city" type="text" required placeholder="Madrid, España" />
+          </label>
+          <button class="btn primary" type="submit">Entrar</button>
+        </form>
+        <p class="muted small">Si el email ya existe, iniciarás sesión con ese usuario.</p>
+      </div>
+    </section>
+  </template>
+
+  <!-- Vista: Explorar casas -->
+  <template id="tpl-browse">
+    <section>
+      <div class="page-header">
+        <h2>Explorar casas</h2>
+        <div class="filters">
+          <input id="searchInput" type="search" placeholder="Buscar por ciudad, país o título…" />
+        </div>
+      </div>
+      <div id="houseList" class="grid"></div>
+    </section>
+  </template>
+
+  <!-- Vista: Mis casas -->
+  <template id="tpl-my-houses">
+    <section>
+      <div class="page-header">
+        <h2>Mis casas</h2>
+        <button id="newHouseBtn" class="btn primary">+ Añadir casa</button>
+      </div>
+      <div id="myHousesList" class="grid"></div>
+    </section>
+  </template>
+
+  <!-- Vista: Solicitudes -->
+  <template id="tpl-requests">
+    <section>
+      <div class="page-header">
+        <h2>Solicitudes de intercambio</h2>
+      </div>
+      <div class="tabs">
+        <button class="tab active" data-tab="incoming">Recibidas</button>
+        <button class="tab" data-tab="outgoing">Enviadas</button>
+      </div>
+      <div id="incomingList" class="request-list"></div>
+      <div id="outgoingList" class="request-list hidden"></div>
+    </section>
+  </template>
+
+  <!-- Detalle de casa -->
+  <template id="tpl-house-detail">
+    <section class="detail">
+      <button class="link" id="backBtn">← Volver</button>
+      <div id="houseDetail"></div>
+    </section>
+  </template>
+
+  <!-- Modal genérico -->
+  <div id="modalRoot" class="modal-root hidden">
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal" id="modalContent"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
